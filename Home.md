@@ -1,6 +1,5 @@
 # Test Mode
-まず，アプリとサーバを起動して，[画像](https://github.com/itohdak/Tokyo_A_Client/wiki/images/test.png)のような構成にしておくと変化を比較しやすいと思います．  
-`GO TEST`ボタンからテストモードに移れます．
+まず，アプリとサーバを起動して，[画像](https://github.com/itohdak/Tokyo_A_Client/wiki/images/test.png)のような構成にしておくと変化を比較しやすいと思います．`GO TEST`ボタンからテストモードに移れます．
 
 # 現在の問題点
 [こちら](https://github.com/itohdak/Tokyo_A_Client/tree/retrofit-rx/app/src/main/java/intern/line/tokyoaclient/HttpConnection)が通信部を実装したフォルダです．
