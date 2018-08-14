@@ -7,11 +7,14 @@
 
 ## 全体を通して
 retrofitとrxandroidを用いてサーバとの通信を実装しました．  
-核となる部分は[こちら](https://github.com/itohdak/Tokyo_A_Client/blob/retrofit-rx/app/src/main/java/intern/line/tokyoaclient/HttpConnection/actions.kt#L13-L114)に書かれています．最初，それぞれの関数内でローカルに作った変数に通信結果を代入して，それをreturnするというコードを書いていたのですが，通信は成功しているものの（関数内のprintlnで確認），関数の返り値を外の変数に代入すると，その変数にはうまく反映されていないという現象が起こってしまいます．そこで，グローバル変数を予め用意して，関数内ではそのグローバル変数に代入する形をとったところ，以前よりはうまく動作したので，現在はそれを適用しています．**これはどこが問題なのでしょうか．それとも，そういう仕様（？）なのでしょうか．**というのが第一の疑問です．
+核となる部分は[こちら](https://github.com/itohdak/Tokyo_A_Client/blob/retrofit-rx/app/src/main/java/intern/line/tokyoaclient/HttpConnection/actions.kt#L13-L114)に書かれています．最初，それぞれの関数内でローカルに作った変数に通信結果を代入して，それをreturnするというコードを書いていたのですが，通信は成功しているものの（関数内のprintlnで確認），関数の返り値を外の変数に代入すると，その変数にはうまく反映されていないという現象が起こってしまいます．そこで，グローバル変数を予め用意して，関数内ではそのグローバル変数に代入する形をとったところ，以前よりはうまく動作したので，現在はそれを適用しています．
+**これはどこが問題なのでしょうか．それとも，そういう仕様（？）なのでしょうか．**
+というのが第一の疑問です．
 
 ## GET
 アプリを起動して[1回目](https://github.com/itohdak/Tokyo_A_Client/wiki/images/get1.png)のGETはうまく動作しません．[2回目以降](https://github.com/itohdak/Tokyo_A_Client/wiki/images/get2.png)はうまく動作します． 
-**1回目にうまくいかないのはどのような原因が考えられるでしょうか．**こちらは，GETできるまで繰り返せばなんとかなるので比較的軽めのダメージです．
+**1回目にうまくいかないのはどのような原因が考えられるでしょうか．**
+こちらは，GETできるまで繰り返せばなんとかなるので比較的軽めのダメージです．
 
 ## POST
 こちらはプログラムのバグだと思われます．[この関数](https://github.com/itohdak/Tokyo_A_Client/blob/retrofit-rx/app/src/main/java/intern/line/tokyoaclient/HttpConnection/actions.kt#L73-L85)はいかなる場合でも`onFailure`に入ってしまいます．**POSTの返り値はない設計なので，[こちら](https://github.com/itohdak/Tokyo_A_Client/blob/retrofit-rx/app/src/main/java/intern/line/tokyoaclient/HttpConnection/IApiService.kt#L21-L22)でobserverの型をUnitにしているのですが，そのあたりの問題でしょうか．それとも，また他のバグでしょうか．**  
